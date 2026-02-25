@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seismic L1 Blockchain - Learn & Build</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1a56db;
+            --secondary-blue: #3b82f6;
+            --accent-blue: #2563eb;
+            --light-blue: #dbeafe;
+            --dark-blue: #1e40af;
+            --electric-blue: #06b6d4;
+            --purple-accent: #7c3aed;
+            --dark-gray: #374151;
+            --medium-gray: #6b7280;
+            --light-gray: #f3f4f6;
+            --white: #ffffff;
+            --black: #111827;
+            --gradient-primary: linear-gradient(135deg, var(--primary-blue) 0%, var(--electric-blue) 100%);
+            --gradient-light: linear-gradient(135deg, var(--light-blue) 0%, var(--white) 100%);
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+
+        body.dark-mode {
+            background-color: var(--black);
+            color: var(--light-gray);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        body.dark-mode header {
+            background-color: rgba(30, 41, 59, 0.95);
+            box-shadow: 0 2px 10px rgba(255,255,255,0.05);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        body.dark-mode .nav-links a {
+            color: var(--light-gray);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--gradient-primary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dark-mode-toggle {
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .dark-mode-toggle:hover {
+            transform: rotate(15deg);
+            box-shadow: var(--shadow);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 5% 6rem;
+            text-align: center;
+            background: var(--gradient-light);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, var(--black) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--electric-blue);
+            border-radius: 50%;
+            filter: blur(80px);
+            top: -50px;
+            right: -50px;
+            opacity: 0.3;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: var(--purple-accent);
+            border-radius: 50%;
+            filter: blur(60px);
+            bottom: -50px;
+            left: -50px;
+            opacity: 0.3;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--dark-blue);
+            position: relative;
+        }
+
+        body.dark-mode .hero h1 {
+            color: var(--light-blue);
+        }
+
+        .hero h1 span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: var(--dark-gray);
+        }
+
+        body.dark-mode .hero p {
+            color: var(--light-gray);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn:hover::before {
+            width: 100%;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        body.dark-mode .btn-secondary {
+            border-color: var(--electric-blue);
+            color: var(--electric-blue);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.2rem;
+            color: var(--medium-gray);
+        }
+
+        body.dark-mode .section-intro {
+            color: #a0aec0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--primary-blue);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark-mode .feature-card {
+            background-color: var(--dark-gray);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark-blue);
+        }
+
+        body.dark-mode .feature-card h3 {
+            color: var(--light-blue);
+        }
+
+        /* Getting Started Steps */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 2rem;
+            counter-reset: step-counter;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            counter-increment: step-counter;
+            background: var(--light-blue);
+            padding: 2rem;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .step {
+            background: rgba(30, 64, 175, 0.2);
+        }
+
+        .step:hover {
+            transform: translateX(10px);
+        }
+
+        .step-number {
+            background: var(--gradient-primary);
+            color: var(--white);
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .step-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark-blue);
+        }
+
+        body.dark-mode .step-content h3 {
+            color: var(--light-blue);
+        }
+
+        /* Resources Grid */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .resource-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            border-left: 4px solid var(--electric-blue);
+            display: flex;
+            flex-direction: column;
+        }
+
+        body.dark-mode .resource-card {
+            background-color: var(--dark-gray);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-left-color: var(--purple-accent);
+        }
+
+        .resource-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--electric-blue);
+        }
+
+        .resource-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark-blue);
+        }
+
+        body.dark-mode .resource-card h3 {
+            color: var(--light-blue);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .community-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .community-link {
+            background: var(--light-blue);
+            padding: 0.7rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--dark-blue);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        body.dark-mode .community-link {
+            background: rgba(30, 64, 175, 0.3);
+            color: var(--light-blue);
+        }
+
+        .community-link:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .contact-form {
+            background: var(--light-blue);
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        body.dark-mode .contact-form {
+            background: rgba(30, 64, 175, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-blue);
+        }
+
+        body.dark-mode .form-group label {
+            color: var(--light-blue);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: var(--white);
+            transition: var(--transition);
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--light-gray);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: 2px solid var(--primary-blue);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-blue);
+            color: var(--white);
+            padding: 3rem 5% 2rem;
+        }
+
+        body.dark-mode footer {
+            background: #111827;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .footer-links a {
+            color: var(--light-blue);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--electric-blue);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--electric-blue);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-blue);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+                gap: 1rem;
+            }
+
+            body.dark-mode .nav-links {
+                background-color: var(--dark-gray);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-wave-square logo-icon"></i>
+                Seismic L1
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#getting-started">Getting Started</a>
+                <a href="#contribute">Contribute</a>
+                <a href="#resources">Resources</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="nav-buttons">
+                <button class="dark-mode-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <h1>Welcome to <span>Seismic L1 Blockchain</span></h1>
+            <p>Seismic is a cutting-edge Layer 1 blockchain designed for fast, secure, and scalable decentralized applications. Built with developers and users in mind.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#features" class="btn">Explore Features</a>
+                <a href="#getting-started" class="btn btn-secondary">Get Started</a>
+            </div>
+        </section>
+
+        <section id="features">
+            <h2>Key Features of Seismic</h2>
+            <p class="section-intro">Seismic L1 is built with performance, security, and developer experience as core principles.</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Lightning-Fast Transactions</h3>
+                    <p>Execute trades and smart contracts almost instantly with our optimized consensus mechanism, achieving thousands of transactions per second.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Minimal Transaction Fees</h3>
+                    <p>Our efficient network design ensures that transaction costs remain extremely low, making micro-transactions practical.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Enterprise-Grade Security</h3>
+                    <p>Built with security-first principles, Seismic provides robust protection for smart contracts and user assets.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Developer-First Tools</h3>
+                    <p>Comprehensive SDKs, detailed documentation, and powerful APIs make building on Seismic a seamless experience.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="getting-started">
+            <h2>Getting Started with Seismic</h2>
+            <p class="section-intro">Follow these simple steps to begin your journey with Seismic L1 Blockchain.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Set Up Your Wallet</h3>
+                        <p>Install a compatible wallet like MetaMask and configure it to connect to the Seismic network using our easy setup guide.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Connect to Seismic Network</h3>
+                        <p>Add Seismic as a custom network with our RPC endpoints. We provide multiple nodes for redundancy and optimal performance.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Explore the Ecosystem</h3>
+                        <p>Browse dApps, DeFi protocols, NFTs, and other innovative projects already thriving on the Seismic network.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Start Building</h3>
+                        <p>Access our developer portal with documentation, tutorials, and tools to begin creating your own decentralized applications.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 4rem; text-align: center;">
+                <h3 style="font-size: 1.8rem; margin-bottom: 1.5rem;">Developer Resources</h3>
+                <div class="community-links" style="justify-content: center;">
+                    <a href="https://docs.seismic.org" class="community-link">
+                        <i class="fas fa-book"></i> Official Documentation
+                    </a>
+                    <a href="https://github.com/seismic" class="community-link">
+                        <i class="fab fa-github"></i> GitHub Repository
+                    </a>
+                    <a href="https://seismic.org/rpc" class="community-link">
+                        <i class="fas fa-server"></i> RPC Endpoints
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contribute">
+            <h2>How to Contribute</h2>
+            <p class="section-intro">Seismic is community-driven. Join us in building the future of blockchain technology.</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Open Source Development</h3>
+                    <p>Contribute to the core protocol, developer tools, or ecosystem projects. Submit pull requests, report bugs, or suggest improvements.</p>
+                    <a href="https://github.com/seismic" class="btn" style="margin-top: 1.5rem;">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <h3>Documentation & Education</h3>
+                    <p>Help improve documentation or create tutorials and educational content for new developers and users.</p>
+                    <a href="https://docs.seismic.org" class="btn" style="margin-top: 1.5rem;">
+                        <i class="fas fa-graduation-cap"></i> Docs Portal
+                    </a>
+                </div>
+                <div class="feature-card">
+                    <h3>Community & Ecosystem</h3>
+                    <p>Build dApps, tools, or services on Seismic. Organize meetups, create content, or help grow our community.</p>
+                    <a href="#contact" class="btn" style="margin-top: 1.5rem;">
+                        <i class="fas fa-users"></i> Join Community
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="resources">
+            <h2>Resources & Tutorials</h2>
+            <p class="section-intro">Everything you need to start building and exploring on Seismic L1.</p>
+            <div class="resources-grid">
+                <a href="https://docs.seismic.org" class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Official Documentation</h3>
+                    <p>Comprehensive guides, API references, and technical specifications for developers of all skill levels.</p>
+                </a>
+                <a href="https://github.com/seismic/sdk" class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Developer Tools</h3>
+                    <p>SDKs, CLI tools, and sample projects to accelerate your development process.</p>
+                </a>
+                <a href="https://showcase.seismic.org" class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Sample Applications</h3>
+                    <p>Explore real-world dApps built on Seismic to understand its capabilities and get inspired.</p>
+                </a>
+                <a href="https://academy.seismic.org" class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Video Tutorials</h3>
+                    <p>Step-by-step video guides covering everything from basic concepts to advanced development techniques.</p>
+                </a>
+            </div>
+        </section>
+
+        <section id="contact">
+            <h2>Connect with the Community</h2>
+            <p class="section-intro">Join our growing community of developers, innovators, and blockchain enthusiasts.</p>
+            <div class="contact-grid">
+                <div>
+                    <h3>Official Channels</h3>
+                    <p>Stay updated with the latest news, announcements, and developments.</p>
+                    <div class="community-links">
+                        <a href="https://seismic.org" class="community-link">
+                            <i class="fas fa-globe"></i> Website
+                        </a>
+                        <a href="https://twitter.com/seismic" class="community-link">
+                            <i class="fab fa-twitter"></i> Twitter
+                        </a>
+                        <a href="https://discord.gg/seismic" class="community-link">
+                            <i class="fab fa-discord"></i> Discord
+                        </a>
+                        <a href="https://github.com/seismic" class="community-link">
+                            <i class="fab fa-github"></i> GitHub
+                        </a>
+                        <a href="https://t.me/seismic" class="community-link">
+                            <i class="fab fa-telegram"></i> Telegram
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3>Stay Updated</h3>
+                    <p>Subscribe to our newsletter for the latest updates, events, and ecosystem developments.</p>
+                    <div class="contact-form">
+                        <form id="newsletter-form">
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" placeholder="your.email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="interest">I'm interested in:</label>
+                                <select id="interest" required>
+                                    <option value="">Select an option</option>
+                                    <option value="development">Development</option>
+                                    <option value="investing">Investing</option>
+                                    <option value="community">Community</option>
+                                    <option value="all">All of the above</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">
+                    <i class="fas fa-wave-square"></i>
+                    Seismic L1
+                </div>
+                <p>Building the foundation for the next generation of decentralized applications.</p>
+                <div class="social-links">
+                    <a href="https://twitter.com/seismic" class="social-link">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://github.com/seismic" class="social-link">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://discord.gg/seismic" class="social-link">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                    <a href="https://t.me/seismic" class="social-link">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h3>Quick Links</h3>
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#features">Features</a>
+                    <a href="#getting-started">Getting Started</a>
+                    <a href="#resources">Resources</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+            <div>
+                <h3>Developer</h3>
+                <div class="footer-links">
+                    <a href="https://docs.seismic.org">Documentation</a>
+                    <a href="https://github.com/seismic">GitHub</a>
+                    <a href="https://seismic.org/api">API Reference</a>
+                    <a href="https://blog.seismic.org">Blog</a>
+                    <a href="https://status.seismic.org">Network Status</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Seismic L1 Blockchain. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Dark mode toggle
+        const darkModeToggle = document.querySelector('.dark-mode-toggle');
+        darkModeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = darkModeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !mobileMenu.contains(e.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Newsletter form submission
+        document.getElementById('newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for subscribing to the Seismic newsletter!');
+            this.reset();
+        });
+
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements to animate
+            const elementsToAnimate = document.querySelectorAll('.feature-card, .step, .resource-card');
+            elementsToAnimate.forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
